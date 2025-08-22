@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Elite Cuts Barber Shop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <style>
+    /* Reset and basics */
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: #181512;
+      color: #fffaf0;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    button {
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 68px;
+      background: #181512;
+      border-bottom: 1.5px solid #241a0833;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      z-index: 100;
+    }
+    .navbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .navbar-left .icon {
+      background: #ffd964;
+      color: #241a08;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.3em;
+    }
+    .navbar-left .logo-text {
+      font-weight: 700;
+      font-size: 1.16em;
+      letter-spacing: 0.2px;
+      color: #ffd964;
+    }
+    .navbar-center {
+      display: flex;
+      gap: 28px;
+      font-weight: 600;
+      font-size: 1em;
+    }
+    .navbar-center a {
+      color: #fffaf0;
+      opacity: 0.9;
+      transition: color 0.25s;
+      letter-spacing: 0.05em;
+    }
+    .navbar-center a:hover {
+      color: #ffd964;
+    }
+    .navbar-right {
+      display: flex;
+      gap: 14px;
+    }
+    .btn-login {
+      padding: 8px 22px;
+      background: transparent;
+      border: 1.5px solid #ffd964;
+      color: #fffaf0;
+      border-radius: 7px;
+      font-weight: 600;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .btn-login:hover {
+      background-color: #ffd964;
+      color: #241a08;
+    }
+    .btn-book {
+      padding: 8px 22px;
+      background-color: #ffd964;
+      color: #241a08;
+      border-radius: 7px;
+      font-weight: 600;
+      transition: background-color 0.25s;
+    }
+    .btn-book:hover {
+      background-color: #ffe089;
+    }
+    .booking-section {
+      background: #13100e;
+      padding: 52px 24px;
+      max-width: 1100px;
+      margin: 150px auto 16px; /* Added margin-top to clear navbar */
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+    .booking-steps {
+      display: flex;
+      justify-content: center;
+      gap: 38px;
+      margin-bottom: 28px;
+      color: #eee8dacc;
+      user-select: none;
+    }
+    .booking-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.97em;
+      color: #876e0dcc;
+    }
+    .booking-step.active {
+      color: #ffd964;
+    }
+    .step-num {
+      background: #ffd964;
+      color: #241a08;
+      font-weight: 900;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.91em;
+    }
+    .step-label {
+      user-select: text;
+    }
+    .booking-content {
+      background: #271f14;
+      border-radius: 14px;
+      padding: 26px 24px 34px 24px;
+      color: #eee8da;
+      font-size: 1em;
+      min-height: 150px;
+      max-width: 800px; /* Increased width for calendar */
+      margin: 0 auto;
+    }
+    /* Service Select List */
+    .service-select-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .service-select-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #211909dd;
+      margin-bottom: 16px;
+      border-radius: 9px;
+      padding: 13px 22px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.25s;
+      user-select: none;
+      gap: 16px;
+    }
+    .service-select-item:hover {
+      background: #5c5119cc;
+    }
+    .service-select-item.selected {
+      background: #5c5119cc;
+      color: #ffd964;
+      box-shadow: 0 0 6px 2px #ffd964aa;
+    }
+    .service-select-info {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 600;
+    }
+    .service-icon-small {
+      width: 26px;
+      height: 26px;
+      background: #3e340b;
+      border-radius: 4px;
+      color: #ffd964;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.1em;
+      user-select: none;
+    }
+    .service-name {
+      user-select: text;
+    }
+    .service-duration {
+      color: #ddd5b3;
+      font-weight: 500;
+      font-size: 0.9em;
+      user-select: text;
+    }
+    .service-price {
+      color: #ffd964;
+      font-weight: 700;
+      font-size: 1.1em;
+      min-width: 50px;
+      text-align: right;
+      user-select: text;
+    }
+    /* Barber select grid */
+    .barber-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+    .barber-card {
+      background: #211909;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-align: center;
+      padding-bottom: 12px;
+    }
+    .barber-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+    .barber-card.selected {
+      box-shadow: 0 0 0 3px #ffd964;
+      transform: translateY(-5px);
+    }
+    .barber-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .barber-card .name {
+      font-weight: bold;
+      margin-top: 10px;
+      color: #ffd964;
+    }
+    .barber-card .bio {
+      font-size: 0.85em;
+      color: #eee8da;
+      padding: 0 10px;
+    }
+    /* Calendar styles */
+    .calendar-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 10px;
+    }
+    .calendar-header h3 {
+      margin: 0;
+      color: #ffd964;
+    }
+    .calendar-header button {
+      background: #ffd964;
+      color: #241a08;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      width: 100%;
+      text-align: center;
+    }
+    .calendar-grid .day {
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .calendar-grid .day:not(.empty-day):hover {
+      background: #5c5119cc;
+    }
+    .calendar-grid .day.selected {
+      background: #ffd964;
+      color: #241a08;
+      font-weight: bold;
+    }
+    .calendar-grid .day.weekday {
+      font-weight: bold;
+      color: #876e0d;
+      cursor: default;
+    }
+    .calendar-grid .day.empty-day {
+      cursor: default;
+      background: transparent;
+    }
+    .calendar-grid .day.disabled {
+      color: #444;
+      cursor: not-allowed;
+    }
+    /* Time slots */
+    .time-slots {
+      margin-top: 20px;
+      width: 100%;
+      text-align: center;
+    }
+    .time-slots h4 {
+      color: #ffd964;
+      margin-bottom: 10px;
+    }
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+      gap: 10px;
+    }
+    .time-slot {
+      background: #211909;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .time-slot:hover {
+      background: #5c5119cc;
+    }
+    .time-slot.selected {
+      background: #ffd964;
+      color: #241a08;
+      font-weight: bold;
+      box-shadow: 0 0 0 2px #ffd964;
+    }
+    .time-slot.unavailable {
+      background: #444;
+      color: #888;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+    /* Confirmation form */
+    .confirm-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .confirm-form label {
+      font-weight: 600;
+      color: #fffaf0;
+    }
+    .confirm-form input, .confirm-form .file-upload-input {
+      padding: 12px;
+      background: #181512;
+      border: 1px solid #3e340b;
+      border-radius: 8px;
+      color: #fffaf0;
+      font-size: 1em;
+    }
+    .confirm-form input:focus {
+      outline: none;
+      border-color: #ffd964;
+      box-shadow: 0 0 5px #ffd964;
+    }
+    .file-upload-input {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      justify-content: space-between;
+    }
+    .file-upload-input span {
+      flex-grow: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .payment-options {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .payment-options button {
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background 0.2s, color 0.2s;
+    }
+    .payment-options .card-btn {
+      background: #ffd964;
+      color: #241a08;
+    }
+    .payment-options .paypal-btn {
+      background: #007bff;
+      color: white;
+    }
+    .payment-options .card-btn:hover {
+      background: #ffea89;
+    }
+    .payment-options .paypal-btn:hover {
+      background: #0056b3;
+    }
+    .map-container {
+      margin-top: 20px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+    #location-map {
+      width: 100%;
+      height: 300px;
+      border: 0;
+    }
+    .booking-summary {
+      font-size: 1.1em;
+      line-height: 1.5;
+      text-align: center;
+      color: #fffaf0;
+    }
+    .booking-summary h3 {
+      color: #ffd964;
+      margin-bottom: 10px;
+    }
+    /* Booking buttons */
+    .booking-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 26px;
+    }
+    .btn-prev,
+    .btn-next {
+      background: #241a08;
+      color: #ffd964;
+      border-radius: 8px;
+      padding: 8px 26px;
+      font-weight: 700;
+      transition: background 0.24s;
+      user-select: none;
+      font-size: 1em;
+    }
+    .btn-next:hover,
+    .btn-prev:hover {
+      background: #ffd964;
+      color: #241a08;
+      cursor: pointer;
+    }
+    .btn-prev {
+      visibility: hidden; /* by default hidden */
+    }
+    /* Footer */
+    footer {
+      background: #181511;
+      color: #fffaf0;
+      padding: 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-left">
+      <div class="icon"><i class="fa-solid fa-scissors"></i></div>
+      <div class="logo-text">Elite Cuts</div>
+    </div>
+    <div class="navbar-center">
+      <a href="#services">Services</a>
+      <a href="#barbers">Our Barbers</a>
+      <a href="#">Gallery</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="navbar-right">
+      <button class="btn-login">Login</button>
+      <button class="btn-book">Book Now</button>
+    </div>
+  </nav>
+
+  <section class="booking-section" aria-labelledby="booking-title" aria-live="polite">
+    <h2 id="booking-title" style="color:#fffaf0; text-align:center; margin-bottom: 32px; font-weight:900; font-size:2em;">
+      Book an Appointment
+    </h2>
+
+    <!-- Booking Step Indicator -->
+    <nav aria-label="Booking process steps" class="booking-steps" role="list">
+      <div class="booking-step active" role="listitem" aria-current="step">
+        <div class="step-num">1</div>
+        <div class="step-label">Select Service</div>
+      </div>
+      <div class="booking-step" role="listitem">
+        <div class="step-num">2</div>
+        <div class="step-label">Choose Barber</div>
+      </div>
+      <div class="booking-step" role="listitem">
+        <div class="step-num">3</div>
+        <div class="step-label">Pick Date & Time</div>
+      </div>
+      <div class="booking-step" role="listitem">
+        <div class="step-num">4</div>
+        <div class="step-label">Confirm</div>
+      </div>
+    </nav>
+
+    <!-- Booking Content Container -->
+    <div class="booking-content" id="booking-content" tabindex="0" aria-live="polite" aria-relevant="additions removals">
+      <!-- Content for each step will be dynamically loaded here by JavaScript -->
+      <p style="text-align: center; color: #ddd;">Loading booking steps...</p>
+    </div>
+
+    <div class="booking-buttons">
+      <button class="btn-prev" disabled>Previous</button>
+      <button class="btn-next" aria-label="Next step">Next <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </section>
+
+ 
+
+  <script>
+    // --- Booking Logic ---
+
+    // Define all booking data
+    const services = [
+      { name: "Classic Haircut", duration: "45 min", price: 259, icon: "fa-scissors" },
+      { name: "Beard Trim & Shape", duration: "30 min", price: 300, icon: "fa-bolt" },
+      { name: "Hot Towel Shave", duration: "60 min", price: 510, icon: "fa-sparkles" },
+      { name: "The Elite Package", duration: "90 min", price: 700, icon: "fa-crown" }
+    ];
+
+    const barbers = [
+      { id: "marcus", name: "Marcus Rodriguez", bio: "Expert in classic cuts and beard design.", img: "photography-professional-barber-saloon_1288657-28182.jpg" },
+      { id: "sofia", name: "Sofia Chen", bio: "Specialist in modern fades and styling.", img: "professional-barbers-working-modern-loft-style-barbershop_875825-171143.jpg" },
+      { id: "Alex", name: "Alex Sandra", bio: "Master of traditional straight razor shaves.", img: "Make-money-cutting-hair-working-enough.jpg" },
+      { id: "Chris", name: "Chris Molefe", bio: "Master of traditional straight razor shaves.", img: "Professional-Barber-1.png" },
+      { id: "micheal", name: "Micheal Gordan", bio: "Master of traditional straight razor shaves.", img: "professional-barber-making-haircut-looks-great-pleasant-handsome-smiling-men-sitting-shop-him-hair-cut-63365212.webp" },
+      { id: "senzelwe", name: "Senzelwe West ", bio: "Master of traditional straight razor shaves.", img: "professional-barber-working-his-barbershop_118628-112.jpg" },
+    ];
+
+    const timeSlots = [
+      "9:00 AM", "9:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM",
+      "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM", "3:00 PM", "3:30 PM",
+      "4:00 PM", "4:30 PM"
+    ];
+
+    // State management for the booking process
+    let currentStep = 0;
+    let selectedService = null;
+    let selectedBarber = null;
+    let selectedDate = null;
+    let selectedTime = null;
+    let uploadedImage = null; // Store the uploaded image data URL
+
+    // DOM elements
+    const stepElements = [...document.querySelectorAll('.booking-step')];
+    const prevBtn = document.querySelector('.btn-prev');
+    const nextBtn = document.querySelector('.btn-next');
+    const bookingContent = document.getElementById('booking-content');
+    const title = document.getElementById('booking-title');
+
+    // --- Core Booking Functions ---
+
+    // Updates the visual step indicator
+    function activateStep(step) {
+      stepElements.forEach((el, i) => {
+        if (i === step) {
+          el.classList.add('active');
+          el.setAttribute('aria-current', 'step');
+        } else {
+          el.classList.remove('active');
+          el.removeAttribute('aria-current');
+        }
+      });
+      currentStep = step;
+      updateButtons();
+      loadStepContent();
+    }
+
+    // Controls the visibility and text of the navigation buttons
+    function updateButtons() {
+      prevBtn.disabled = currentStep === 0;
+      prevBtn.style.visibility = currentStep === 0 ? 'hidden' : 'visible';
+      nextBtn.textContent = currentStep === 3 ? 'Confirm Booking' : 'Next ';
+      const arrow = document.createElement('i');
+      arrow.className = 'fa-solid fa-arrow-right';
+      nextBtn.appendChild(arrow);
+    }
+
+    // Renders the content for the current step
+    function loadStepContent() {
+      bookingContent.innerHTML = ''; // Clear previous content
+      switch (currentStep) {
+        case 0:
+          title.textContent = "Select a Service";
+          renderServices();
+          break;
+        case 1:
+          title.textContent = "Choose Your Barber";
+          renderBarbers();
+          break;
+        case 2:
+          title.textContent = "Pick Date & Time";
+          renderCalendar();
+          break;
+        case 3:
+          title.textContent = "Confirm Your Details";
+          renderConfirmForm();
+          break;
+      }
+    }
+
+    // --- Step-specific Render Functions ---
+
+    // Renders the service selection list (Step 1)
+    function renderServices() {
+      const ul = document.createElement('ul');
+      ul.className = 'service-select-list';
+      ul.setAttribute('role', 'list');
+      ul.setAttribute('aria-label', 'Available services to book');
+
+      services.forEach(service => {
+        const li = document.createElement('li');
+        li.className = 'service-select-item';
+        if (selectedService && selectedService.name === service.name) {
+          li.classList.add('selected');
+          li.setAttribute('aria-selected', 'true');
+        } else {
+          li.setAttribute('aria-selected', 'false');
+        }
+        li.setAttribute('tabindex', '0');
+        li.setAttribute('data-service-name', service.name);
+        li.innerHTML = `
+          <div class="service-select-info">
+            <div class="service-icon-small" aria-hidden="true">
+              <i class="fa-solid ${service.icon}"></i>
+            </div>
+            <span class="service-name">${service.name}</span>
+            <span class="service-duration"><i class="fa-regular fa-clock"></i> ${service.duration}</span>
+          </div>
+          <div class="service-price">$${service.price}</div>
+        `;
+        li.addEventListener('click', () => {
+          selectedService = service;
+          document.querySelectorAll('.service-select-item').forEach(item => {
+            item.classList.remove('selected');
+            item.setAttribute('aria-selected', 'false');
+          });
+          li.classList.add('selected');
+          li.setAttribute('aria-selected', 'true');
+        });
+        ul.appendChild(li);
+      });
+
+      bookingContent.appendChild(ul);
+    }
+
+    // Renders the barber selection grid (Step 2)
+    function renderBarbers() {
+      const grid = document.createElement('div');
+      grid.className = 'barber-grid';
+      barbers.forEach(barber => {
+        const card = document.createElement('div');
+        card.className = 'barber-card';
+        card.setAttribute('data-barber-id', barber.id);
+        if (selectedBarber && selectedBarber.id === barber.id) {
+          card.classList.add('selected');
+        }
+        card.innerHTML = `
+          <img src="${barber.img}" alt="Picture of ${barber.name}">
+          <div class="name">${barber.name}</div>
+          <div class="bio">${barber.bio}</div>
+        `;
+        card.addEventListener('click', () => {
+          selectedBarber = barber;
+          document.querySelectorAll('.barber-card').forEach(c => c.classList.remove('selected'));
+          card.classList.add('selected');
+        });
+        grid.appendChild(card);
+      });
+      bookingContent.appendChild(grid);
+    }
+
+    // Renders the calendar and time slots (Step 3)
+    function renderCalendar() {
+      const container = document.createElement('div');
+      container.className = 'calendar-container';
+
+      // Calendar header
+      const header = document.createElement('div');
+      header.className = 'calendar-header';
+      const monthYearDisplay = document.createElement('h3');
+      const prevMonthBtn = document.createElement('button');
+      prevMonthBtn.textContent = '<<';
+      const nextMonthBtn = document.createElement('button');
+      nextMonthBtn.textContent = '>>';
+
+      let currentMonth = new Date().getMonth();
+      let currentYear = new Date().getFullYear();
+
+      function updateCalendar() {
+        const firstDay = new Date(currentYear, currentMonth, 1);
+        const lastDay = new Date(currentYear, currentMonth + 1, 0);
+        const today = new Date();
+
+        monthYearDisplay.textContent = `${firstDay.toLocaleString('default', { month: 'long' })} ${currentYear}`;
+
+        const grid = document.createElement('div');
+        grid.className = 'calendar-grid';
+        grid.innerHTML = `
+          <div class="day weekday">Sun</div>
+          <div class="day weekday">Mon</div>
+          <div class="day weekday">Tue</div>
+          <div class="day weekday">Wed</div>
+          <div class="day weekday">Thu</div>
+          <div class="day weekday">Fri</div>
+          <div class="day weekday">Sat</div>
+        `;
+
+        for (let i = 0; i < firstDay.getDay(); i++) {
+          grid.innerHTML += `<div class="day empty-day"></div>`;
+        }
+
+        for (let day = 1; day <= lastDay.getDate(); day++) {
+          const date = new Date(currentYear, currentMonth, day);
+          const dayElement = document.createElement('div');
+          dayElement.className = 'day';
+          dayElement.textContent = day;
+
+          if (date < today) {
+            dayElement.classList.add('disabled');
+          } else {
+            dayElement.addEventListener('click', () => {
+              document.querySelectorAll('.calendar-grid .day').forEach(d => d.classList.remove('selected'));
+              dayElement.classList.add('selected');
+              selectedDate = date;
+              renderTimeSlots();
+            });
+          }
+          if (selectedDate && date.toDateString() === selectedDate.toDateString()) {
+              dayElement.classList.add('selected');
+          }
+          grid.appendChild(dayElement);
+        }
+
+        container.appendChild(grid);
+      }
+
+      function renderTimeSlots() {
+        if (!selectedDate) return;
+        const slotsContainer = document.querySelector('.time-slots');
+        if (!slotsContainer) return;
+        slotsContainer.innerHTML = '<h4>Available Time Slots</h4>';
+        const grid = document.createElement('div');
+        grid.className = 'time-grid';
+
+        timeSlots.forEach(slot => {
+          const slotElement = document.createElement('div');
+          slotElement.className = 'time-slot';
+          slotElement.textContent = slot;
+
+          // Simple random availability for demonstration
+          const isAvailable = Math.random() > 0.3;
+          if (!isAvailable) {
+            slotElement.classList.add('unavailable');
+            slotElement.setAttribute('disabled', 'true');
+          } else {
+            if (selectedTime === slot) {
+              slotElement.classList.add('selected');
+            }
+            slotElement.addEventListener('click', () => {
+              if (slotElement.classList.contains('unavailable')) return;
+              document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+              slotElement.classList.add('selected');
+              selectedTime = slot;
+            });
+          }
+          grid.appendChild(slotElement);
+        });
+        slotsContainer.appendChild(grid);
+      }
+      
+      prevMonthBtn.addEventListener('click', () => {
+        currentMonth--;
+        if (currentMonth < 0) {
+          currentMonth = 11;
+          currentYear--;
+        }
+        bookingContent.innerHTML = '';
+        renderCalendar();
+      });
+
+      nextMonthBtn.addEventListener('click', () => {
+        currentMonth++;
+        if (currentMonth > 11) {
+          currentMonth = 0;
+          currentYear++;
+        }
+        bookingContent.innerHTML = '';
+        renderCalendar();
+      });
+
+      header.appendChild(prevMonthBtn);
+      header.appendChild(monthYearDisplay);
+      header.appendChild(nextMonthBtn);
+
+      container.appendChild(header);
+      const timeSlotsDiv = document.createElement('div');
+      timeSlotsDiv.className = 'time-slots';
+      container.appendChild(timeSlotsDiv);
+      bookingContent.appendChild(container);
+      updateCalendar();
+      renderTimeSlots();
+    }
+
+    // Renders the final confirmation form (Step 4)
+    function renderConfirmForm() {
+      const summary = document.createElement('div');
+      summary.className = 'booking-summary';
+      summary.innerHTML = `
+        <h3>Booking Summary</h3>
+        <p><strong>Service:</strong> ${selectedService.name}</p>
+        <p><strong>Barber:</strong> ${selectedBarber.name}</p>
+        <p><strong>Date:</strong> ${selectedDate.toDateString()}</p>
+        <p><strong>Time:</strong> ${selectedTime}</p>
+      `;
+
+      const form = document.createElement('form');
+      form.className = 'confirm-form';
+      form.innerHTML = `
+        <label for="fullname">Full Name with Surname:</label>
+        <input type="text" id="fullname" name="fullname" placeholder="John Doe" required>
+
+        <label for="address">Home Address:</label>
+        <input type="text" id="address" name="address" placeholder="123 Main St, City, Country" required>
+        
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" name="email" placeholder="john.doe@example.com" required>
+
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" name="phone" placeholder="+1234567890" required>
+
+        <label for="user-photo">Upload Your Picture (for the barber to see you):</label>
+        <input type="file" id="user-photo" name="user-photo" accept="image/*" style="display:none;">
+        <div class="file-upload-input" onclick="document.getElementById('user-photo').click()">
+            <span id="file-name">No file chosen</span>
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+        </div>
+
+        <label>Payment Method:</label>
+        <div class="payment-options">
+          <button type="button" class="card-btn"><i class="fa-solid fa-credit-card"></i> Credit/Debit Card</button>
+          <button type="button" class="paypal-btn"><i class="fab fa-paypal"></i> PayPal</button>
+        </div>
+        <p style="text-align:center; color:#e74c3c; font-size:0.9em;">
+          **Note: This is a demo. Do NOT enter real card information.**
+        </p>
+      `;
+      // Event listener for file input to show filename
+      const fileInput = form.querySelector('#user-photo');
+      fileInput.addEventListener('change', (event) => {
+        const fileNameSpan = document.getElementById('file-name');
+        if (event.target.files.length > 0) {
+          fileNameSpan.textContent = event.target.files[0].name;
+          // Store the file data for a potential server upload
+          uploadedImage = event.target.files[0];
+        } else {
+          fileNameSpan.textContent = "No file chosen";
+          uploadedImage = null;
+        }
+      });
+
+      const mapContainer = document.createElement('div');
+      mapContainer.className = 'map-container';
+      mapContainer.innerHTML = `
+        <h4 style="color: #ffd964; margin-bottom: 10px; text-align: center;">Our Location</h4>
+        <iframe 
+          id="location-map" 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14309.840700810232!2d31.02028616149495!3d-29.858680196720876!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1ef708e2f8101a05%3A0xe5435987d6051752!2sDurban%20City%20Hall!5e0!3m2!1sen!2sza!4v1716301389885!5m2!1sen!2sza" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      `;
+      
+      bookingContent.appendChild(summary);
+      bookingContent.appendChild(form);
+      bookingContent.appendChild(mapContainer);
+    }
+
+    // --- Event Listeners and Initialisation ---
+
+    nextBtn.addEventListener('click', () => {
+      // Validation for each step before moving on
+      if (currentStep === 0 && !selectedService) {
+        alert('Please select a service to proceed.');
+        return;
+      }
+      if (currentStep === 1 && !selectedBarber) {
+        alert('Please choose a barber to proceed.');
+        return;
+      }
+      if (currentStep === 2 && (!selectedDate || !selectedTime)) {
+        alert('Please pick both a date and a time.');
+        return;
+      }
+
+      // Move to next step or confirm booking
+      if (currentStep < 3) {
+        activateStep(currentStep + 1);
+      } else {
+        // Handle final confirmation
+        const fullname = document.getElementById('fullname').value;
+        const address = document.getElementById('address').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+
+        if (fullname && address && email && phone) {
+            let confirmationMessage = `Booking confirmed for ${fullname}!\n`;
+            confirmationMessage += `A confirmation email will be sent to ${email}.\n`;
+            confirmationMessage += `You will receive an OTP via SMS to ${phone} to verify your booking.`;
+
+            if (uploadedImage) {
+                confirmationMessage += `\n\nYour photo has been uploaded for the barber to see you.`;
+            }
+            alert(confirmationMessage);
+        } else {
+            alert('Please fill in all your details to confirm.');
+        }
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (currentStep > 0) {
+        activateStep(currentStep - 1);
+      }
+    });
+
+    // Initial load
+    window.onload = function() {
+      activateStep(0);
+    };
+  </script>
+</body>
+</html>
